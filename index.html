@@ -7,12 +7,14 @@
         <meta name="description" content="Um quiz interativo para testar seus conhecimentos">
         <meta name="author" content="Rafaella Ballerini">
         <link rel="stylesheet" href="style.css">
-        <style>.numero-pergunta { color: #2563eb; }</style>
         <script type="module" src="https://cdn.jsdelivr.net/npm/altcha/dist/altcha.min.js"></script>
     </head>
     <body>
         <header class="cabecalho">
             <nav class="menu" aria-label="Menu principal">
+                <div class="logotipo">
+                    <img src="./assets/logotipo/logo.png" alt="Logotipo do quiz para programadores">
+                </div>
                 <ul>
                     <li><a href="https://github.com/danielmoreiradev/Quiz-para-programadores">Ver no GitHub</a></li>
                     <li><a href="https://github.com/danielmoreiradev/Quiz-para-programadores">Dar uma estrela</a></li>
@@ -20,11 +22,20 @@
             </nav>
         </header>
         <main>
-            <!-- A classe hero mantém os estilos de apresentação definidos em style.css. -->
-            <section class="apresentacao hero">
+            <section class="apresentacao-hero">
                 <div class="texto-apresentacao">
-                    <h1>Quiz para Programadores</h1>
+                    <h1>Quiz para <span class="destaque">Programadores</span></h1>
                     <p>Teste seus conhecimentos em programação de forma divertida, interativa e descubra qual pontuação você consegue fazer!</p>
+
+                    <div class="botoes-cta-container">
+                        <a class="botao-iniciar" id="iniciar-quiz" href="#">
+                            Iniciar quiz
+                            <svg class="icone-acao" aria-hidden="true" viewBox="0 0 24 24">
+                                <path d="m7 3 14 9-14 9z"/>
+                            </svg>
+                        </a>
+                        <a class="ver-cod" href="#resultado">Ver código</a>
+                    </div>
                 </div>
                 <div>
                     <img src="./assets/programador.png" alt="Imagem de um programador">
@@ -57,66 +68,20 @@
                 <svg class="icone" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-16-2 20"/></svg>
                 <h2>Sobre o Quiz</h2>
                 </div>
-                <p>Este quiz foi desenvolvido para testar seus conhecimentos em programação, como linguagens de programação, conceitos básicos e mais. Você encontrará diferentes tipos de perguntas, incluindo múltipla escolha, texto e perguntas de data. Desafie-se e veja sua evolução!</p>
+                <p>Este quiz foi desenvolvido para testar seus conhecimentos em programação, como linguagens de programação, conceitos básicos e mais. Escolha uma das quatro alternativas em cada etapa e confira sua pontuação ao final. Desafie-se e veja sua evolução!</p>
             </section>
-            <section class="pergunta">
-                <h2 id="enunciado-1"><span class="numero-pergunta">01.</span> Qual linguagem é usada para estruturar páginas web?</h2>
-                <div class="alternativas" role="radiogroup" aria-labelledby="enunciado-1">
-                    <input type="radio" value="Python" id="p1a" name="pergunta1">
-                    <label for="p1a">Python</label><br>
-                    <input type="radio" value="HTML" id="p1b" name="pergunta1">
-                    <label for="p1b">HTML</label><br>
-                    <input type="radio" value="Javascript" id="p1c" name="pergunta1">
-                    <label for="p1c">JavaScript</label><br>
-                    <input type="radio" value="Ruby" id="p1d" name="pergunta1">
-                    <label for="p1d">Ruby</label><br>
+            <form id="questionario" aria-label="Quiz para programadores">
+                <label for="progresso" id="etapa"></label>
+                <progress id="progresso"></progress>
+                <h2 id="enunciado" tabindex="-1"></h2>
+                <img id="imagem-pergunta" src="./assets/perg8.jpeg" alt="Logotipo com uma xícara e vapor" hidden>
+                <div class="alternativas" role="radiogroup" aria-labelledby="enunciado"></div>
+                <div class="navegacao-perguntas">
+                    <button type="button" id="voltar">Voltar</button>
+                    <button type="submit" id="avancar">Próxima</button>
                 </div>
-            </section>
-            <section class="pergunta">
-                <h2 id="enunciado-2"><span class="numero-pergunta">02.</span> Na URL https://www.google.com o trecho "google.com" é o ____</h2>
-                <input type="text" id="p2" aria-labelledby="enunciado-2" name="pergunta2" placeholder="Digite sua resposta...">
-            </section>
-            <section class="pergunta">
-                <h2 id="enunciado-3"><span class="numero-pergunta">03.</span> Escreva um exemplo de senha forte</h2>
-                <input type="password" id="p3" aria-labelledby="enunciado-3" name="pergunta3" placeholder="Digite uma senha...">
-            </section>
-            <section class="pergunta">
-                <h2 id="enunciado-4"><span class="numero-pergunta">04.</span> Em que ano foi publicada a primeira versão do HTML?</h2>
-                <input type="number" min="1" max="9999" id="p4" aria-labelledby="enunciado-4" name="pergunta4">
-            </section>
-            <section class="pergunta">
-                <h2 id="enunciado-5"><span class="numero-pergunta">05.</span> Quais dessas tecnologias são consideradas linguagens de programação?</h2>
-                <div class="alternativas" role="group" aria-labelledby="enunciado-5">
-                    <input type="checkbox" id="p5a" name="pergunta5" value="Javascript">
-                    <label for="p5a">JavaScript</label>
-                    <input type="checkbox" id="p5b" name="pergunta5" value="HTML">
-                    <label for="p5b">HTML</label>
-                    <input type="checkbox" id="p5c" name="pergunta5" value="Java">
-                    <label for="p5c">Java</label>
-                    <input type="checkbox" id="p5d" name="pergunta5" value="CSS">
-                    <label for="p5d">CSS</label>
-                </div>
-            </section>
-            <section class="pergunta">
-                <h2 id="enunciado-6"><span class="numero-pergunta">06.</span> Faça o upload de um arquivo contendo código HTML</h2>
-                <input type="file" accept=".html,.htm,text/html" id="p6" aria-labelledby="enunciado-6" name="pergunta6">
-            </section>
-            <section class="pergunta">
-                <h2 id="enunciado-7"><span class="numero-pergunta">07.</span> Selecione o atributo do input que define o seu tipo:</h2>
-                <select name="pergunta7" id="p7" aria-labelledby="enunciado-7">
-                        <option value="id">id</option>
-                        <option value="type">type</option>
-                        <option value="placeholder">placeholder</option>
-                </select>
-            </section>
-            <section class="pergunta">
-                <h2 id="enunciado-8"><span class="numero-pergunta">08.</span> Qual linguagem de programação é representada pelo logotipo abaixo?</h2>
-                <figure>
-                    <img src="./assets/perg8.jpeg" alt="Logotipo de uma linguagem de programação"><br>
-                    <figcaption>Figura 1: Logotipo de uma linguagem de programação</figcaption>
-                </figure>
-                <input type="text" id="p8" aria-labelledby="enunciado-8" name="pergunta8" placeholder="Digite sua resposta...">
-            </section>
+            </form>
+            <noscript>Ative o JavaScript para responder ao quiz.</noscript>
             <section>
                 <h2>Tabela de Pontuação</h2>
                 <table class="tabela-pontuacao">
@@ -151,21 +116,17 @@
                     </tfoot>
                 </table>
             </section>
-            <section>
-                <h2>Verifique suas respostas</h2>
+            <section id="resultado" hidden>
+                <h2 id="pontuacao" tabindex="-1">Resultado do quiz</h2>
+                <p id="resumo"></p>
+                <h3>O que estudar agora</h3>
+                <p id="diagnostico"></p>
+                <ul id="dicas"></ul>
                 <details>
-                    <summary>Clique aqui para ver as respostas do quiz</summary>
-                    <ol>
-                        <li>HTML</li>
-                        <li>Domínio</li>
-                        <li>Ab23!kao8Anmd#</li>
-                        <li>1991</li>
-                        <li>JavaScript, Java</li>
-                        <li>Arquivo deve ter extensão .html</li>
-                        <li>type</li>
-                        <li>Java</li>
-                    </ol>
+                    <summary>Conferir respostas corretas</summary>
+                    <ol id="gabarito"></ol>
                 </details>
+                <button type="button" id="reiniciar">Refazer o quiz</button>
             </section>
 
 
@@ -189,5 +150,131 @@
         <footer class="rodape">
             <p>&copy; Quiz de programadores. Todos os direitos reservados</p>
         </footer>
+        <script type="module">
+            const perguntas = [
+                { texto: "Qual linguagem é usada para estruturar páginas web?", assunto: "HTML", opcoes: ["Python", "HTML", "JavaScript", "Ruby"], correta: "HTML" },
+                { texto: "Na URL https://www.google.com, o que é google.com?", assunto: "Endereços da web", opcoes: ["Protocolo", "Porta", "Domínio", "Caminho"], correta: "Domínio" },
+                { texto: "Qual destas senhas é a mais difícil de adivinhar?", assunto: "Senhas", opcoes: ["12345678", "senha123", "programador", "Ab23!kao8Anmd#"], correta: "Ab23!kao8Anmd#" },
+                { texto: "Em que ano foi publicada a primeira descrição do HTML?", assunto: "HTML", opcoes: ["1985", "1991", "1998", "2005"], correta: "1991" },
+                { texto: "Qual par contém duas linguagens de programação?", assunto: "Linguagens de programação", opcoes: ["HTML e CSS", "CSS e Java", "JavaScript e Java", "HTML e JavaScript"], correta: "JavaScript e Java" },
+                { texto: "Qual extensão identifica um documento HTML?", assunto: "HTML", opcoes: [".html", ".css", ".js", ".png"], correta: ".html" },
+                { texto: "Qual atributo define o tipo de um input?", assunto: "HTML", opcoes: ["id", "name", "placeholder", "type"], correta: "type" },
+                { texto: "Qual linguagem é representada pelo logotipo?", assunto: "Linguagens de programação", opcoes: ["Ruby", "Python", "Java", "PHP"], correta: "Java", mostrarImagem: true }
+            ];
+
+            const dicasPorAssunto = {
+                "HTML": "Revise a origem do HTML. Depois crie um arquivo .html com um formulário e compare campos com diferentes valores de type.",
+                "Endereços da web": "Separe uma URL em protocolo, domínio e caminho. Compare duas páginas do mesmo site para ver qual parte muda.",
+                "Senhas": "Compare exemplos fictícios de senhas e identifique padrões previsíveis, como sequências numéricas e palavras comuns.",
+                "Linguagens de programação": "Compare o papel de HTML, CSS e JavaScript em uma página. Depois, diferencie Java de JavaScript e identifique o símbolo de cada linguagem."
+            };
+
+            const formulario = document.querySelector("#questionario");
+            const alternativas = formulario.querySelector(".alternativas");
+            const enunciado = document.querySelector("#enunciado");
+            const progresso = document.querySelector("#progresso");
+            const voltar = document.querySelector("#voltar");
+            const resultado = document.querySelector("#resultado");
+            const pontuacao = document.querySelector("#pontuacao");
+            const respostas = [];
+            let etapa = 0;
+
+            function mostrarPergunta() {
+                const pergunta = perguntas[etapa];
+                enunciado.textContent = pergunta.texto;
+                document.querySelector("#etapa").textContent = `Pergunta ${etapa + 1} de ${perguntas.length}`;
+                progresso.max = perguntas.length;
+                progresso.value = etapa + 1;
+                document.querySelector("#imagem-pergunta").hidden = !pergunta.mostrarImagem;
+
+                const cartoes = pergunta.opcoes.map(opcao => {
+                    const radio = document.createElement("input");
+                    radio.type = "radio";
+                    radio.name = "resposta";
+                    radio.value = opcao;
+                    radio.required = true;
+                    radio.checked = respostas[etapa] === opcao;
+
+                    const cartao = document.createElement("label");
+                    cartao.className = "cartao-alternativa";
+                    cartao.append(radio, opcao);
+                    return cartao;
+                });
+                alternativas.replaceChildren(...cartoes);
+                voltar.disabled = etapa === 0;
+                document.querySelector("#avancar").textContent = etapa === perguntas.length - 1 ? "Concluir quiz" : "Próxima";
+            }
+
+            alternativas.addEventListener("change", evento => {
+                respostas[etapa] = evento.target.value;
+            });
+
+            voltar.addEventListener("click", () => {
+                etapa--;
+                mostrarPergunta();
+                enunciado.focus();
+            });
+
+            formulario.addEventListener("submit", evento => {
+                evento.preventDefault();
+                if (etapa < perguntas.length - 1) {
+                    etapa++;
+                    mostrarPergunta();
+                    enunciado.focus();
+                    return;
+                }
+
+                const errosPorAssunto = new Map();
+                let acertos = 0;
+                perguntas.forEach((pergunta, indice) => {
+                    if (respostas[indice] === pergunta.correta) {
+                        acertos++;
+                    } else {
+                        const erros = errosPorAssunto.get(pergunta.assunto) ?? 0;
+                        errosPorAssunto.set(pergunta.assunto, erros + 1);
+                    }
+                });
+
+                document.querySelector("#resumo").textContent =
+                    `Total de perguntas: ${perguntas.length} · Acertos: ${acertos} · Erros: ${perguntas.length - acertos}`;
+                const maiorNumeroDeErros = Math.max(0, ...errosPorAssunto.values());
+                const assuntos = [...errosPorAssunto.keys()].filter(assunto =>
+                    errosPorAssunto.get(assunto) === maiorNumeroDeErros
+                );
+                document.querySelector("#diagnostico").textContent = assuntos.length
+                    ? `Mais erros em: ${assuntos.join(", ")} (${maiorNumeroDeErros} por assunto).`
+                    : "Você acertou todas as perguntas!";
+                const dicas = assuntos.length
+                    ? assuntos.map(assunto => dicasPorAssunto[assunto])
+                    : ["Pratique criando uma página HTML com uma pergunta e quatro alternativas."];
+                document.querySelector("#dicas").replaceChildren(...dicas.map(dica => {
+                    const item = document.createElement("li");
+                    item.textContent = dica;
+                    return item;
+                }));
+
+                const itens = perguntas.map(pergunta => {
+                    const item = document.createElement("li");
+                    item.textContent = pergunta.correta;
+                    return item;
+                });
+                document.querySelector("#gabarito").replaceChildren(...itens);
+                formulario.hidden = true;
+                resultado.hidden = false;
+                pontuacao.focus();
+            });
+
+            document.querySelector("#reiniciar").addEventListener("click", () => {
+                respostas.length = 0;
+                etapa = 0;
+                resultado.querySelector("details").open = false;
+                resultado.hidden = true;
+                formulario.hidden = false;
+                mostrarPergunta();
+                enunciado.focus();
+            });
+
+            mostrarPergunta();
+        </script>
     </body>
 </html>
