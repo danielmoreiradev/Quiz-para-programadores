@@ -7,274 +7,298 @@
         <meta name="description" content="Um quiz interativo para testar seus conhecimentos">
         <meta name="author" content="Rafaella Ballerini">
         <link rel="stylesheet" href="style.css">
+
+        <!-- O ALTCHA fornece a verificação antispam do formulário. -->
         <script type="module" src="https://cdn.jsdelivr.net/npm/altcha/dist/altcha.min.js"></script>
+
+        <!-- A lógica do quiz e do formulário de feedback está em script.js. -->
+        <script defer src="script.js"></script>
     </head>
+
     <body>
         <header class="cabecalho">
             <nav class="menu" aria-label="Menu principal">
-                <div class="logotipo">
+                <a class="logotipo" href="#inicio" aria-label="Quiz para programadores — início">
                     <img src="./assets/logotipo/logo.png" alt="Logotipo do quiz para programadores">
-                </div>
+                </a>
+
                 <ul>
-                    <li><a href="https://github.com/danielmoreiradev/Quiz-para-programadores">Ver no GitHub</a></li>
-                    <li><a href="https://github.com/danielmoreiradev/Quiz-para-programadores">Dar uma estrela</a></li>
+                    <li>
+                        <a href="#sobre">Sobre o quiz</a>
+                    </li>
+
+                    <li>
+                        <a href="https://github.com/danielmoreiradev/Quiz-para-programadores">GitHub ↗</a>
+                    </li>
                 </ul>
             </nav>
         </header>
-        <main>
+
+        <main id="inicio">
             <section class="apresentacao-hero">
                 <div class="texto-apresentacao">
                     <h1>Quiz para <span class="destaque">Programadores</span></h1>
-                    <p>Teste seus conhecimentos em programação de forma divertida, interativa e descubra qual pontuação você consegue fazer!</p>
+                    <p>
+                        Quanto você sabe sobre programação? Responda às perguntas e descubra quais
+                        conceitos você já domina.
+                    </p>
 
                     <div class="botoes-cta-container">
-                        <a class="botao-iniciar" id="iniciar-quiz" href="#">
+                        <a class="botao-iniciar" href="#quiz">
                             Iniciar quiz
                             <svg class="icone-acao" aria-hidden="true" viewBox="0 0 24 24">
                                 <path d="m7 3 14 9-14 9z"/>
                             </svg>
                         </a>
-                        <a class="ver-cod" href="#resultado">Ver código</a>
+                        <a
+                            class="ver-cod"
+                            href="https://github.com/danielmoreiradev/Quiz-para-programadores"
+                        >Ver código</a>
                     </div>
                 </div>
-                <div>
-                    <img src="./assets/programador.png" alt="Imagem de um programador">
-                </div>
-            </section>
-            <section class="beneficios" aria-label="Benefícios do quiz">
-                <div class="beneficio">
-                    <svg class="icone" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="m12 12 9-9"/></svg>
-                    <h2>Desafie-se</h2>
-                    <p>Perguntas variadas e desafiadoras</p>
-                </div>
-                <div class="beneficio">
-                    <svg class="icone" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-9 12h7l-1 8 10-12h-7z"/></svg>
-                    <h2>Aprenda</h2>
-                    <p>Reforce conceitos importantes</p>
-                </div>
-                <div class="beneficio">
-                    <svg class="icone" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V13h4v7m2 0V8h4v12m2 0V3h4v17"/></svg>
-                    <h2>Acompanhe</h2>
-                    <p>Veja sua pontuação ao final</p>
-                </div>
-                <div class="beneficio">
-                    <svg class="icone" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3v3a4 4 0 0 0 4 4m10-7h4v3a4 4 0 0 1-4 4m-5 3v5m-5 1h10"/></svg>
-                    <h2>Evolua</h2>
-                    <p>Descubra seus pontos fortes</p>
-                </div>
-            </section>
-            <section class="sobre-quiz">
-                <div>
-                <svg class="icone" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-16-2 20"/></svg>
-                <h2>Sobre o Quiz</h2>
-                </div>
-                <p>Este quiz foi desenvolvido para testar seus conhecimentos em programação, como linguagens de programação, conceitos básicos e mais. Escolha uma das quatro alternativas em cada etapa e confira sua pontuação ao final. Desafie-se e veja sua evolução!</p>
-            </section>
-            <form id="questionario" aria-label="Quiz para programadores">
-                <label for="progresso" id="etapa"></label>
-                <progress id="progresso"></progress>
-                <h2 id="enunciado" tabindex="-1"></h2>
-                <img id="imagem-pergunta" src="./assets/perg8.jpeg" alt="Logotipo com uma xícara e vapor" hidden>
-                <div class="alternativas" role="radiogroup" aria-labelledby="enunciado"></div>
-                <div class="navegacao-perguntas">
-                    <button type="button" id="voltar">Voltar</button>
-                    <button type="submit" id="avancar">Próxima</button>
-                </div>
-            </form>
-            <noscript>Ative o JavaScript para responder ao quiz.</noscript>
-            <section>
-                <h2>Tabela de Pontuação</h2>
-                <table class="tabela-pontuacao">
-                    <thead>
-                        <tr>
-                            <th scope="col">Pontuação</th>
-                            <th scope="col">Avaliação</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>0-2</td>
-                            <td>Não desista! Cada tentativa é uma oportunidade de você aprender</td>
-                        </tr>
-                        <tr>
-                            <td>3-4</td>
-                            <td>Você ainda precisa melhorar. Que tal estudar mais sobre programação?</td>
-                        </tr>
-                        <tr>
-                            <td>5-7</td>
-                            <td>Bom! Seu conhecimento em programação está satisfatório</td>
-                        </tr>
-                        <tr>
-                            <td>8</td>
-                            <td>Perfeito! Você está muito bem informado sobre programação</td>
-                        </tr>
-                    </tbody>
-                    <tfoot>
-                        <tr>
-                            <td colspan="2">Boa sorte na próxima! Estude mais para melhorar</td>
-                        </tr>
-                    </tfoot>
-                </table>
-            </section>
-            <section id="resultado" hidden>
-                <h2 id="pontuacao" tabindex="-1">Resultado do quiz</h2>
-                <p id="resumo"></p>
-                <h3>O que estudar agora</h3>
-                <p id="diagnostico"></p>
-                <ul id="dicas"></ul>
-                <details>
-                    <summary>Conferir respostas corretas</summary>
-                    <ol id="gabarito"></ol>
-                </details>
-                <button type="button" id="reiniciar">Refazer o quiz</button>
+                <img src="./assets/programador.png" alt="">
             </section>
 
+            <section class="secao-beneficios" aria-label="Benefícios do quiz">
+                <ul class="container-cards">
+                    <li class="card-beneficio">
+                        <svg
+                            class="icone"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <circle cx="12" cy="12" r="9"/>
+                            <circle cx="12" cy="12" r="5"/>
+                            <path d="m12 12 9-9"/>
+                        </svg>
 
-            <section class="opiniao">
-                <h2>Nos dê o seu feedback</h2>
-                <form>
-                    <fieldset>
-                        <legend>Sua opinião</legend>
-                        <label for="nome">Nome:</label>
-                        <input type="text" id="nome" name="nome"><br>
-                        <label for="email">Email:</label>
-                        <input type="email" id="email" name="email"><br>
-                        <label for="comentarios">Comentários:</label><br>
-                        <textarea id="comentarios" name="comentarios" rows="4" cols="50" placeholder="Digite seus comentários aqui"></textarea><br>
-                        <altcha-widget challengeurl="/api/desafio" language="pt-br"></altcha-widget>
-                        <button onclick="alert('FEEDBACK ENVIADO')">Envie o feedback</button>
-                    </fieldset>
+                        <div class="card-beneficio-texto">
+                            <h2>Desafie-se</h2>
+
+                            <p>Perguntas variadas e desafiadoras</p>
+                        </div>
+                    </li>
+
+                    <li class="card-beneficio">
+                        <svg
+                            class="icone"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <path d="m13 2-9 12h7l-1 8 10-12h-7z"/>
+                        </svg>
+
+                        <div class="card-beneficio-texto">
+                            <h2>Aprenda</h2>
+
+                            <p>Reforce conceitos importantes</p>
+                        </div>
+                    </li>
+
+                    <li class="card-beneficio">
+                        <svg
+                            class="icone"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <path d="M4 20V13h4v7m2 0V8h4v12m2 0V3h4v17"/>
+                        </svg>
+
+                        <div class="card-beneficio-texto">
+                            <h2>Acompanhe</h2>
+
+                            <p>Veja sua pontuação ao final</p>
+                        </div>
+                    </li>
+
+                    <li class="card-beneficio">
+                        <svg
+                            class="icone"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3v3a4 4 0 0 0 4 4m10-7h4v3a4 4 0 0 1-4 4m-5 3v5m-5 1h10"/>
+                        </svg>
+
+                        <div class="card-beneficio-texto">
+                            <h2>Evolua</h2>
+
+                            <p>Descubra seus pontos fortes</p>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+
+            <div id="quiz" class="conteudo">
+                <form
+                    class="questionario painel"
+                    id="questionario"
+                    aria-label="Quiz para programadores"
+                >
+                    <label for="progresso" id="etapa"></label>
+                    <progress id="progresso"></progress>
+
+                    <h2 id="enunciado" tabindex="-1"></h2>
+                    <img
+                        id="imagem-pergunta"
+                        src="./assets/perg8.jpeg"
+                        alt="Logotipo com uma xícara e vapor"
+                        hidden
+                    >
+                    <div class="alternativas" role="radiogroup" aria-labelledby="enunciado"></div>
+                    <div class="navegacao-perguntas">
+                        <button type="button" id="voltar">Voltar</button>
+                        <button type="submit" id="avancar">Próxima</button>
+                    </div>
                 </form>
-            </section>
+
+                <noscript>Ative o JavaScript para responder ao quiz.</noscript>
+
+                <section class="resultado painel" aria-labelledby="pontuacao" id="resultado" hidden>
+                    <h2 id="pontuacao" tabindex="-1">Resultado do quiz</h2>
+                    <p id="resumo"></p>
+                    <h3>O que estudar agora</h3>
+                    <p id="diagnostico"></p>
+                    <ul id="dicas"></ul>
+                    <details>
+                        <summary>Conferir respostas corretas</summary>
+                        <ol id="gabarito"></ol>
+                    </details>
+
+                    <button type="button" id="reiniciar">Refazer o quiz</button>
+                </section>
+
+                <div class="informacoes">
+                    <section id="sobre" class="sobre-quiz painel">
+                        <div class="container-sobre-quiz">
+                            <svg
+                                class="icone"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-16-2 20"/>
+                            </svg>
+
+                            <h2>Sobre o Quiz</h2>
+                        </div>
+                        <p>
+                            Este quiz foi desenvolvido para testar seus conhecimentos em programação, como
+                            linguagens de programação, conceitos básicos e mais. Escolha uma das quatro
+                            alternativas em cada etapa e confira sua pontuação ao final. Desafie-se e veja sua
+                            evolução!
+                        </p>
+                    </section>
+
+                    <section class="painel">
+                        <h2 class="titulo-pontuacao">Tabela de Pontuação</h2>
+
+                        <table class="tabela-pontuacao">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Pontuação</th>
+                                    <th scope="col">Avaliação</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>0-2</td>
+                                    <td>
+                                        Não desista! Cada tentativa é uma oportunidade de você aprender
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>3-4</td>
+                                    <td>
+                                        Você ainda precisa melhorar. Que tal estudar mais sobre programação?
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>5-7</td>
+                                    <td>Bom! Seu conhecimento em programação está satisfatório</td>
+                                </tr>
+                                <tr>
+                                    <td>8</td>
+                                    <td>
+                                        Perfeito! Você está muito bem informado sobre programação
+                                    </td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="2">
+                                        <span aria-hidden="true">🍀</span>
+                                        <strong>Boa sorte na próxima!</strong>
+                                        Estude mais para melhorar.
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </section>
+                </div>
+                <section class="opiniao painel">
+                    <h2>Nos dê o seu feedback</h2>
+
+                    <form class="form-opiniao">
+                        <div class="campos">
+                            <label for="nome">Nome:</label>
+                            <input type="text" id="nome" name="nome">
+
+                            <label for="email">Email:</label>
+                            <input type="email" id="email" name="email">
+
+                            <label for="comentarios">Comentários:</label>
+                            <textarea
+                                id="comentarios"
+                                name="comentarios"
+                                rows="4"
+                                cols="50"
+                                placeholder="Digite seus comentários aqui"
+                            ></textarea>
+
+                            <altcha-widget
+                                challengeurl="/api/desafio"
+                                language="pt-br"
+                            ></altcha-widget>
+                            <button type="submit">Envie o feedback</button>
+                        </div>
+                    </form>
+                </section>
+            </div>
         </main>
+
         <footer class="rodape">
             <p>&copy; Quiz de programadores. Todos os direitos reservados</p>
         </footer>
-        <script type="module">
-            const perguntas = [
-                { texto: "Qual linguagem é usada para estruturar páginas web?", assunto: "HTML", opcoes: ["Python", "HTML", "JavaScript", "Ruby"], correta: "HTML" },
-                { texto: "Na URL https://www.google.com, o que é google.com?", assunto: "Endereços da web", opcoes: ["Protocolo", "Porta", "Domínio", "Caminho"], correta: "Domínio" },
-                { texto: "Qual destas senhas é a mais difícil de adivinhar?", assunto: "Senhas", opcoes: ["12345678", "senha123", "programador", "Ab23!kao8Anmd#"], correta: "Ab23!kao8Anmd#" },
-                { texto: "Em que ano foi publicada a primeira descrição do HTML?", assunto: "HTML", opcoes: ["1985", "1991", "1998", "2005"], correta: "1991" },
-                { texto: "Qual par contém duas linguagens de programação?", assunto: "Linguagens de programação", opcoes: ["HTML e CSS", "CSS e Java", "JavaScript e Java", "HTML e JavaScript"], correta: "JavaScript e Java" },
-                { texto: "Qual extensão identifica um documento HTML?", assunto: "HTML", opcoes: [".html", ".css", ".js", ".png"], correta: ".html" },
-                { texto: "Qual atributo define o tipo de um input?", assunto: "HTML", opcoes: ["id", "name", "placeholder", "type"], correta: "type" },
-                { texto: "Qual linguagem é representada pelo logotipo?", assunto: "Linguagens de programação", opcoes: ["Ruby", "Python", "Java", "PHP"], correta: "Java", mostrarImagem: true }
-            ];
 
-            const dicasPorAssunto = {
-                "HTML": "Revise a origem do HTML. Depois crie um arquivo .html com um formulário e compare campos com diferentes valores de type.",
-                "Endereços da web": "Separe uma URL em protocolo, domínio e caminho. Compare duas páginas do mesmo site para ver qual parte muda.",
-                "Senhas": "Compare exemplos fictícios de senhas e identifique padrões previsíveis, como sequências numéricas e palavras comuns.",
-                "Linguagens de programação": "Compare o papel de HTML, CSS e JavaScript em uma página. Depois, diferencie Java de JavaScript e identifique o símbolo de cada linguagem."
-            };
-
-            const formulario = document.querySelector("#questionario");
-            const alternativas = formulario.querySelector(".alternativas");
-            const enunciado = document.querySelector("#enunciado");
-            const progresso = document.querySelector("#progresso");
-            const voltar = document.querySelector("#voltar");
-            const resultado = document.querySelector("#resultado");
-            const pontuacao = document.querySelector("#pontuacao");
-            const respostas = [];
-            let etapa = 0;
-
-            function mostrarPergunta() {
-                const pergunta = perguntas[etapa];
-                enunciado.textContent = pergunta.texto;
-                document.querySelector("#etapa").textContent = `Pergunta ${etapa + 1} de ${perguntas.length}`;
-                progresso.max = perguntas.length;
-                progresso.value = etapa + 1;
-                document.querySelector("#imagem-pergunta").hidden = !pergunta.mostrarImagem;
-
-                const cartoes = pergunta.opcoes.map(opcao => {
-                    const radio = document.createElement("input");
-                    radio.type = "radio";
-                    radio.name = "resposta";
-                    radio.value = opcao;
-                    radio.required = true;
-                    radio.checked = respostas[etapa] === opcao;
-
-                    const cartao = document.createElement("label");
-                    cartao.className = "cartao-alternativa";
-                    cartao.append(radio, opcao);
-                    return cartao;
-                });
-                alternativas.replaceChildren(...cartoes);
-                voltar.disabled = etapa === 0;
-                document.querySelector("#avancar").textContent = etapa === perguntas.length - 1 ? "Concluir quiz" : "Próxima";
-            }
-
-            alternativas.addEventListener("change", evento => {
-                respostas[etapa] = evento.target.value;
-            });
-
-            voltar.addEventListener("click", () => {
-                etapa--;
-                mostrarPergunta();
-                enunciado.focus();
-            });
-
-            formulario.addEventListener("submit", evento => {
-                evento.preventDefault();
-                if (etapa < perguntas.length - 1) {
-                    etapa++;
-                    mostrarPergunta();
-                    enunciado.focus();
-                    return;
-                }
-
-                const errosPorAssunto = new Map();
-                let acertos = 0;
-                perguntas.forEach((pergunta, indice) => {
-                    if (respostas[indice] === pergunta.correta) {
-                        acertos++;
-                    } else {
-                        const erros = errosPorAssunto.get(pergunta.assunto) ?? 0;
-                        errosPorAssunto.set(pergunta.assunto, erros + 1);
-                    }
-                });
-
-                document.querySelector("#resumo").textContent =
-                    `Total de perguntas: ${perguntas.length} · Acertos: ${acertos} · Erros: ${perguntas.length - acertos}`;
-                const maiorNumeroDeErros = Math.max(0, ...errosPorAssunto.values());
-                const assuntos = [...errosPorAssunto.keys()].filter(assunto =>
-                    errosPorAssunto.get(assunto) === maiorNumeroDeErros
-                );
-                document.querySelector("#diagnostico").textContent = assuntos.length
-                    ? `Mais erros em: ${assuntos.join(", ")} (${maiorNumeroDeErros} por assunto).`
-                    : "Você acertou todas as perguntas!";
-                const dicas = assuntos.length
-                    ? assuntos.map(assunto => dicasPorAssunto[assunto])
-                    : ["Pratique criando uma página HTML com uma pergunta e quatro alternativas."];
-                document.querySelector("#dicas").replaceChildren(...dicas.map(dica => {
-                    const item = document.createElement("li");
-                    item.textContent = dica;
-                    return item;
-                }));
-
-                const itens = perguntas.map(pergunta => {
-                    const item = document.createElement("li");
-                    item.textContent = pergunta.correta;
-                    return item;
-                });
-                document.querySelector("#gabarito").replaceChildren(...itens);
-                formulario.hidden = true;
-                resultado.hidden = false;
-                pontuacao.focus();
-            });
-
-            document.querySelector("#reiniciar").addEventListener("click", () => {
-                respostas.length = 0;
-                etapa = 0;
-                resultado.querySelector("details").open = false;
-                resultado.hidden = true;
-                formulario.hidden = false;
-                mostrarPergunta();
-                enunciado.focus();
-            });
-
-            mostrarPergunta();
-        </script>
     </body>
 </html>
